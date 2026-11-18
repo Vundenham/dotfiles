@@ -46,38 +46,29 @@ smw.setup({
 })
 
 
--- Known screens, listed left to right. Whichever of these are connected get
--- packed together from x=0 with no gaps, so the layout adapts when a monitor
--- is unplugged (e.g. only one Dell at home -> Dell on the left, laptop right).
-local my_monitors = {
-    { desc = "Dell Inc. DELL SE2725HM 1M93HC4", mode = "1920x1080@60", width = 1920, scale = 1 },   -- work monitor
-    { desc = "Dell Inc. DELL S2721HN 61VP3H3",  mode = "1920x1080@60", width = 1920, scale = 1 },   -- work monitor
-    { desc = "LG Display 0x0753",               mode = "1920x1080@60", width = 1920, scale = 1.5 }, -- laptop panel
-}
+-- Laptop panel
+hl.monitor({
+    output   = "desc:LG Display 0x0753",
+    mode     = "1920x1080@60",
+    position = "3840x0",
+    scale    = 1.5,
+})
 
-local function arrange_monitors(removed_name)
-    local connected = {}
-    for _, m in ipairs(hl.get_monitors()) do
-        if m.name ~= removed_name then connected[m.description] = true end
-    end
+-- Dell S2721HN - work monitor
+hl.monitor({
+    output   = "desc:Dell Inc. DELL S2721HN 61VP3H3",
+    mode     = "1920x1080@60",
+    position = "1920x0",
+    scale    = 1,
+})
 
-    local x = 0
-    for _, m in ipairs(my_monitors) do
-        if connected[m.desc] then
-            hl.monitor({
-                output   = "desc:" .. m.desc,
-                mode     = m.mode,
-                position = string.format("%dx0", x),
-                scale    = m.scale,
-            })
-            x = x + math.floor(m.width / m.scale) -- positions use scaled width
-        end
-    end
-end
-
-arrange_monitors()
-hl.on("monitor.added", function() arrange_monitors() end)
-hl.on("monitor.removed", function(monitor) arrange_monitors(monitor and monitor.name) end)
+-- Dell SE2725HM - work monitor
+hl.monitor({
+    output   = "desc:Dell Inc. DELL SE2725HM 1M93HC4",
+    mode     = "1920x1080@60",
+    position = "0x0",
+    scale    = 1,
+})
 
 -- Fallback for anything new/unrecognized that gets plugged in
 hl.monitor({
