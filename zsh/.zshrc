@@ -22,14 +22,11 @@ alias grep='grep --color=auto'
 
 PROMPT='[%n@%m %1~]%# '
 
-# Plugins (pacman: zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
+# Plugins (pacman: zsh-autosuggestions zsh-syntax-highlighting)
 _p=/usr/share/zsh/plugins
 [[ -r $_p/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source $_p/zsh-autosuggestions/zsh-autosuggestions.zsh
-# syntax-highlighting must be sourced before history-substring-search
 [[ -r $_p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source $_p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-if [[ -r $_p/zsh-history-substring-search/zsh-history-substring-search.zsh ]]; then
-    source $_p/zsh-history-substring-search/zsh-history-substring-search.zsh
-    bindkey '^[[A' history-substring-search-up
-    bindkey '^[[B' history-substring-search-down
-fi
 unset _p
+
+# Prompt: starship (falls back to PROMPT above if not installed)
+(( $+commands[starship] )) && eval "$(starship init zsh)"
