@@ -421,11 +421,8 @@ hl.bind("SUPER + SHIFT + TAB", function()
     hl.plugin.overview.toggle("all")
 end, { description = "Toggle Hyprspace overview on all monitors" })
 
--- Example special workspace (scratchpad)
-
-hl.bind(mainMod .. " + " .. "S", hl.dsp.workspace.toggle_special("magic"))
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- Screenshot a region: copied to clipboard and saved in /tmp
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "S", hl.dsp.exec_cmd("hyprshot -m region -o /tmp"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 
